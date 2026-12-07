@@ -1,0 +1,13 @@
+{
+  "name": "lumen-analytics-demo",
+  "private": true,
+  "description": "Demo tooling for the Lumen analytics platform: one-command scenario and an automated, recorded browser walkthrough.",
+  "scripts": {
+    "demo": "node scripts/py.mjs -m scripts.run_demo",
+    "demo:fast": "node scripts/py.mjs -m scripts.run_demo --skip-seed",
+    "demo:record": "playwright test --config=playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}

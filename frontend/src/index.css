@@ -1,0 +1,50 @@
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-plane text-ink font-sans antialiased; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+.tabular { font-variant-numeric: tabular-nums; }
+/* Tables and chart ticks use Plex for aligned figures; Poppins has proportional digits. */
+table { @apply font-data; }
+.recharts-cartesian-axis-tick-value { font-variant-numeric: tabular-nums; }
+.recharts-tooltip-cursor { fill: rgba(255,255,255,0.04); }
+
+:focus-visible { outline: 2px solid #ff7a2e; outline-offset: 2px; border-radius: 8px; }
+::selection { background: rgba(255,122,46,0.35); }
+
+.btn { @apply inline-flex items-center gap-1.5 rounded-full border border-hair bg-surface px-4 py-2 text-sm text-ink transition-colors hover:border-axis hover:bg-raised disabled:opacity-50; }
+.btn-primary { @apply inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-ink shadow-glow transition-colors hover:bg-accent-dark disabled:opacity-50 disabled:shadow-none; }
+.input { @apply rounded-control border border-hair bg-surface px-3 py-2 text-sm text-ink transition-colors hover:border-axis focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25; }
+.label { @apply text-xs font-medium text-ink2; }
+input[type="checkbox"], input[type="radio"] { accent-color: #ff7a2e; }
+
+/* Rail scrolls only if the window is very short, and never shows a scrollbar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Headline readout: one panel, cells separated by hairlines. */
+.kpi-strip { @apply gap-px overflow-hidden rounded-panel border border-hair bg-hair; }
+.kpi-strip > * { @apply rounded-none border-0; }
+
+/* The single orchestrated moment: headline values settle in once on load. */
+@keyframes settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.kpi-strip > * { animation: settle 480ms cubic-bezier(.2,.7,.2,1) both; }
+.kpi-strip > *:nth-child(2) { animation-delay: 50ms; }  .kpi-strip > *:nth-child(3) { animation-delay: 100ms; }
+.kpi-strip > *:nth-child(4) { animation-delay: 150ms; } .kpi-strip > *:nth-child(5) { animation-delay: 200ms; }
+.kpi-strip > *:nth-child(6) { animation-delay: 250ms; } .kpi-strip > *:nth-child(7) { animation-delay: 300ms; }
+.kpi-strip > *:nth-child(8) { animation-delay: 350ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

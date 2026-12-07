@@ -1,0 +1,151 @@
+{
+  "config": {
+    "n_users": 20000,
+    "anonymous_visitor_ratio": 0.6,
+    "start": "2026-03-01",
+    "end": "2026-10-31",
+    "seed": 42,
+    "retry_duplicate_rate": 0.01,
+    "double_fire_rate": 0.004,
+    "late_rate": 0.02,
+    "missing_device_rate": 0.03,
+    "missing_region_rate": 0.02,
+    "naive_timestamp_rate": 0.01,
+    "invalid_rate": 0.003,
+    "pii_leak_rate": 0.01,
+    "missing_signup_rate": 0.005,
+    "legacy_purchase_share": 0.15,
+    "outage_start": "2026-09-20",
+    "outage_days": 3
+  },
+  "experiments": [
+    {
+      "experiment_id": "checkout_redesign_v2",
+      "name": "Checkout redesign v2",
+      "hypothesis": "A single-page checkout increases the share of exposed users who complete a purchase.",
+      "variants": [
+        [
+          "control",
+          0.5
+        ],
+        [
+          "treatment",
+          0.5
+        ]
+      ],
+      "start": "2026-08-01",
+      "end": "2026-09-15",
+      "primary_metric": "purchase_conversion",
+      "secondary_metrics": [
+        "revenue_per_user",
+        "orders_per_user"
+      ],
+      "guardrail_metrics": [
+        "average_order_value",
+        "subscription_cancellation_rate"
+      ],
+      "true_effect": "treatment multiplies P(purchase | checkout_started) by 1.10; order value unchanged",
+      "mde_relative": 0.08
+    },
+    {
+      "experiment_id": "recs_carousel",
+      "name": "Recommendations carousel on product pages",
+      "hypothesis": "Showing a 'similar items' carousel increases add-to-cart conversion.",
+      "variants": [
+        [
+          "control",
+          0.3333333333333333
+        ],
+        [
+          "carousel_a",
+          0.3333333333333333
+        ],
+        [
+          "carousel_b",
+          0.3333333333333333
+        ]
+      ],
+      "start": "2026-07-01",
+      "end": "2026-08-15",
+      "primary_metric": "add_to_cart_conversion",
+      "secondary_metrics": [
+        "purchase_conversion",
+        "revenue_per_user"
+      ],
+      "guardrail_metrics": [
+        "sessions_per_user"
+      ],
+      "true_effect": "carousel_a: no effect; carousel_b multiplies P(add_to_cart | session with product view) by 1.12",
+      "mde_relative": 0.08
+    },
+    {
+      "experiment_id": "pricing_page_aa",
+      "name": "A/A test on the pricing page",
+      "hypothesis": "Calibration test: two identical experiences, no difference is expected.",
+      "variants": [
+        [
+          "control",
+          0.5
+        ],
+        [
+          "treatment",
+          0.5
+        ]
+      ],
+      "start": "2026-09-01",
+      "end": "2026-10-15",
+      "primary_metric": "purchase_conversion",
+      "secondary_metrics": [
+        "revenue_per_user",
+        "subscription_conversion"
+      ],
+      "guardrail_metrics": [
+        "sessions_per_user"
+      ],
+      "true_effect": "none (A/A)",
+      "mde_relative": 0.1
+    },
+    {
+      "experiment_id": "onboarding_tour",
+      "name": "Guided onboarding tour for new users",
+      "hypothesis": "A guided first-session tour increases early engagement of new signups.",
+      "variants": [
+        [
+          "control",
+          0.5
+        ],
+        [
+          "treatment",
+          0.5
+        ]
+      ],
+      "start": "2026-06-01",
+      "end": "2026-07-15",
+      "primary_metric": "active_days_per_user",
+      "secondary_metrics": [
+        "purchase_conversion"
+      ],
+      "guardrail_metrics": [
+        "subscription_cancellation_rate"
+      ],
+      "true_effect": "treatment multiplies engagement \u03bb by 1.08; BUG: 30% of treatment exposures on mobile are never logged (sample ratio mismatch)",
+      "mde_relative": 0.08
+    }
+  ],
+  "causal_truths": {
+    "wishlist_adoption": "reduces daily churn hazard by 10% (hazard \u00d7 0.90) from adoption onward; adoption probability \u221d \u03bb^1.6, so naive adopter vs non-adopter comparisons overstate the effect",
+    "other_features": "no causal effect on churn; any association with retention is confounding through \u03bb"
+  },
+  "injected_faults": {
+    "emitted": 1314867,
+    "retry_duplicates": 13243,
+    "double_fires": 5370,
+    "late": 26192,
+    "invalid": 3937,
+    "pii_leaks": 201,
+    "missing_signup": 79,
+    "outage_dropped": 488,
+    "legacy_purchases": 1302,
+    "exposure_logging_dropped": 231
+  }
+}

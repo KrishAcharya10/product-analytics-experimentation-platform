@@ -1,0 +1,10 @@
+{
+  "name": "@lumen/analytics-sdk",
+  "version": "1.0.0",
+  "description": "Browser client for the Product Analytics & Experimentation Platform ingestion API",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "tsc -p tsconfig.json && node --test test/sdk.test.mjs" },
+  "devDependencies": { "typescript": "5.6.3" }
+}

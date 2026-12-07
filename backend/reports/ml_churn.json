@@ -1,0 +1,358 @@
+{
+  "task": "P(no activity in next 28 days) for users active in the last 28 days with tenure \u2265 14 days",
+  "snapshots": {
+    "train_cutoffs": [
+      "2026-06-14",
+      "2026-07-12",
+      "2026-08-09"
+    ],
+    "validation_cutoff": "2026-09-06",
+    "test_cutoff": "2026-10-04",
+    "label_horizon_days": 28
+  },
+  "sizes": {
+    "train": 11608,
+    "validation": 5388,
+    "train_refit": 16996,
+    "test": 6151
+  },
+  "base_rate": {
+    "train": 0.31013179571663924,
+    "test": 0.2698748171029101
+  },
+  "features": {
+    "numeric": [
+      "days_since_active",
+      "active_days_7",
+      "active_days_28",
+      "active_days_90",
+      "sessions_28",
+      "product_views_28",
+      "add_to_cart_28",
+      "orders_90",
+      "revenue_90",
+      "distinct_features_28",
+      "tenure_days",
+      "is_subscriber",
+      "trend_7_vs_28"
+    ],
+    "categorical": [
+      "channel",
+      "segment",
+      "device"
+    ]
+  },
+  "models": [
+    {
+      "model": "heuristic_recency_rank",
+      "description": "score = days since last activity (no training)",
+      "roc_auc": 0.8058281221076691,
+      "pr_auc": 0.5895459382954154,
+      "top_decile_churn_rate": 0.6894308943089431,
+      "top_decile_lift": 2.554632187285728
+    },
+    {
+      "model": "logistic_recency_only",
+      "roc_auc": 0.8058281221076691,
+      "pr_auc": 0.5895459382954154,
+      "top_decile_churn_rate": 0.6894308943089431,
+      "top_decile_lift": 2.554632187285728,
+      "threshold": 0.3582917470503139,
+      "precision": 0.6027837259100642,
+      "recall": 0.6783132530120481,
+      "f1": 0.6383219954648526,
+      "brier": 0.14675537807382127,
+      "ece": 0.03952113307931579,
+      "calibration_curve": [
+        {
+          "bin": 1,
+          "mean_predicted": 0.08402373917559725,
+          "observed_rate": 0.07006369426751592,
+          "n": 785
+        },
+        {
+          "bin": 2,
+          "mean_predicted": 0.09606307702576466,
+          "observed_rate": 0.07017543859649122,
+          "n": 627
+        },
+        {
+          "bin": 3,
+          "mean_predicted": 0.11604147720587653,
+          "observed_rate": 0.0957562568008705,
+          "n": 919
+        },
+        {
+          "bin": 4,
+          "mean_predicted": 0.1510328026960577,
+          "observed_rate": 0.12222222222222222,
+          "n": 630
+        },
+        {
+          "bin": 5,
+          "mean_predicted": 0.2027717488079889,
+          "observed_rate": 0.18115942028985507,
+          "n": 690
+        },
+        {
+          "bin": 6,
+          "mean_predicted": 0.2976064400848903,
+          "observed_rate": 0.22943037974683544,
+          "n": 632
+        },
+        {
+          "bin": 7,
+          "mean_predicted": 0.4363730775792948,
+          "observed_rate": 0.5181674565560821,
+          "n": 633
+        },
+        {
+          "bin": 8,
+          "mean_predicted": 0.5773469464203334,
+          "observed_rate": 0.6083788706739527,
+          "n": 549
+        },
+        {
+          "bin": 9,
+          "mean_predicted": 0.7526229980370989,
+          "observed_rate": 0.6763848396501457,
+          "n": 686
+        }
+      ]
+    },
+    {
+      "model": "logistic_all_features",
+      "roc_auc": 0.8509991200607373,
+      "pr_auc": 0.6916786886072516,
+      "top_decile_churn_rate": 0.8,
+      "top_decile_lift": 2.9643373493975904,
+      "threshold": 0.34415057918607594,
+      "precision": 0.5964912280701754,
+      "recall": 0.7168674698795181,
+      "f1": 0.6511627906976745,
+      "brier": 0.13061039336466318,
+      "ece": 0.021781605775542626,
+      "calibration_curve": [
+        {
+          "bin": 0,
+          "mean_predicted": 0.006299013449142304,
+          "observed_rate": 0.014634146341463415,
+          "n": 615
+        },
+        {
+          "bin": 1,
+          "mean_predicted": 0.023955879847377407,
+          "observed_rate": 0.03414634146341464,
+          "n": 615
+        },
+        {
+          "bin": 2,
+          "mean_predicted": 0.05232426872932326,
+          "observed_rate": 0.0762987012987013,
+          "n": 616
+        },
+        {
+          "bin": 3,
+          "mean_predicted": 0.09102448649337817,
+          "observed_rate": 0.09283387622149837,
+          "n": 614
+        },
+        {
+          "bin": 4,
+          "mean_predicted": 0.14467948039008846,
+          "observed_rate": 0.13170731707317074,
+          "n": 615
+        },
+        {
+          "bin": 5,
+          "mean_predicted": 0.21737573439823185,
+          "observed_rate": 0.22564935064935066,
+          "n": 616
+        },
+        {
+          "bin": 6,
+          "mean_predicted": 0.31381422702184325,
+          "observed_rate": 0.25895765472312704,
+          "n": 614
+        },
+        {
+          "bin": 7,
+          "mean_predicted": 0.4528901996413544,
+          "observed_rate": 0.408130081300813,
+          "n": 615
+        },
+        {
+          "bin": 8,
+          "mean_predicted": 0.629335870617764,
+          "observed_rate": 0.656910569105691,
+          "n": 615
+        },
+        {
+          "bin": 9,
+          "mean_predicted": 0.7735975244230419,
+          "observed_rate": 0.7987012987012987,
+          "n": 616
+        }
+      ]
+    },
+    {
+      "model": "gradient_boosting",
+      "roc_auc": 0.8610956182780554,
+      "pr_auc": 0.7236105031456476,
+      "top_decile_churn_rate": 0.8666666666666667,
+      "top_decile_lift": 3.2113654618473895,
+      "threshold": 0.3268042207918967,
+      "precision": 0.6061814556331007,
+      "recall": 0.7325301204819277,
+      "f1": 0.6633933442444081,
+      "brier": 0.12537450871826478,
+      "ece": 0.015103959768808217,
+      "calibration_curve": [
+        {
+          "bin": 0,
+          "mean_predicted": 0.018892663227946832,
+          "observed_rate": 0.013008130081300813,
+          "n": 615
+        },
+        {
+          "bin": 1,
+          "mean_predicted": 0.038024762704158103,
+          "observed_rate": 0.027642276422764227,
+          "n": 615
+        },
+        {
+          "bin": 2,
+          "mean_predicted": 0.06748787476766555,
+          "observed_rate": 0.05844155844155844,
+          "n": 616
+        },
+        {
+          "bin": 3,
+          "mean_predicted": 0.10167075967350465,
+          "observed_rate": 0.09446254071661238,
+          "n": 614
+        },
+        {
+          "bin": 4,
+          "mean_predicted": 0.138248748330382,
+          "observed_rate": 0.12845528455284552,
+          "n": 615
+        },
+        {
+          "bin": 5,
+          "mean_predicted": 0.20171704768787307,
+          "observed_rate": 0.21915584415584416,
+          "n": 616
+        },
+        {
+          "bin": 6,
+          "mean_predicted": 0.2995952648997173,
+          "observed_rate": 0.26221498371335505,
+          "n": 614
+        },
+        {
+          "bin": 7,
+          "mean_predicted": 0.4255515511274244,
+          "observed_rate": 0.44715447154471544,
+          "n": 615
+        },
+        {
+          "bin": 8,
+          "mean_predicted": 0.593189158236897,
+          "observed_rate": 0.5766062602965404,
+          "n": 607
+        },
+        {
+          "bin": 9,
+          "mean_predicted": 0.8512284043413959,
+          "observed_rate": 0.8669871794871795,
+          "n": 624
+        }
+      ]
+    }
+  ],
+  "best_model_by_pr_auc": "gradient_boosting",
+  "permutation_importance": [
+    {
+      "feature": "active_days_90",
+      "importance": 0.15065087089596058,
+      "std": 0.007878590528289278
+    },
+    {
+      "feature": "days_since_active",
+      "importance": 0.1181496242375756,
+      "std": 0.0049030583738150415
+    },
+    {
+      "feature": "distinct_features_28",
+      "importance": 0.01716439503185265,
+      "std": 0.0025155042171500753
+    },
+    {
+      "feature": "channel",
+      "importance": 0.008882587898667426,
+      "std": 0.0028921913402110144
+    },
+    {
+      "feature": "tenure_days",
+      "importance": 0.007543799273444085,
+      "std": 0.002565077990934488
+    },
+    {
+      "feature": "revenue_90",
+      "importance": 0.005484144256950252,
+      "std": 0.002476271992629211
+    },
+    {
+      "feature": "product_views_28",
+      "importance": 0.0028534547460970392,
+      "std": 0.0016050247800021124
+    },
+    {
+      "feature": "is_subscriber",
+      "importance": 0.0023717699784769676,
+      "std": 0.0009696508965349945
+    },
+    {
+      "feature": "segment",
+      "importance": 0.0008357121483046015,
+      "std": 0.0009792493226111786
+    },
+    {
+      "feature": "active_days_28",
+      "importance": 0.00021113456104953076,
+      "std": 0.00035202139935582347
+    },
+    {
+      "feature": "sessions_28",
+      "importance": 3.436038981343703e-05,
+      "std": 0.00024130367880633984
+    },
+    {
+      "feature": "active_days_7",
+      "importance": -8.449572807405215e-05,
+      "std": 0.00020512347140529399
+    },
+    {
+      "feature": "orders_90",
+      "importance": -0.00011715476424869475,
+      "std": 0.0004973206617018201
+    },
+    {
+      "feature": "add_to_cart_28",
+      "importance": -0.00024971431778078037,
+      "std": 0.0006658207860803149
+    },
+    {
+      "feature": "trend_7_vs_28",
+      "importance": -0.00028407240163608183,
+      "std": 0.00020327899154745942
+    },
+    {
+      "feature": "device",
+      "importance": -0.00028805355538625844,
+      "std": 0.0002625321141680407
+    }
+  ],
+  "interpretation": "Predictive associations only. Importance measures how much the model relies on a feature for ranking, not the causal effect of changing it."
+}

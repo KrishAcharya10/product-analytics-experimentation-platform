@@ -1,0 +1,315 @@
+{
+ "generated_at": "2026-12-07 10:15 UTC",
+ "environment": {
+  "python": "3.10.11",
+  "os": "Windows 10",
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 8,
+  "physical_cpus": 4,
+  "ram_gb": 23.7,
+  "postgres": "16.15",
+  "postgres_settings": {
+   "shared_buffers": "512MB",
+   "work_mem": "64MB",
+   "effective_cache_size": "2GB"
+  },
+  "note": "single machine: client, API and PostgreSQL share the same CPU"
+ },
+ "bench_users": 5000,
+ "generation": {
+  "events": 339958,
+  "seconds": 8.802083799993852
+ },
+ "validation": {
+  "events": 50000,
+  "seconds": 1.0616939000028651,
+  "events_per_s": 47094.5533358203,
+  "invalid": 354
+ },
+ "ingest_transform": {
+  "events": 339958,
+  "bulk_ingest": {
+   "seconds": 41.70038520000526,
+   "events_per_s": 8152.394716966719,
+   "chunk": 50000
+  },
+  "transform_initial": {
+   "ms": 31735.384300001897,
+   "raw_events": 335476,
+   "events_per_s": 10571.039469025114,
+   "steps_ms": {
+    "WITH ins AS ( INSERT INTO core.events (event_id, seq, actor_id, user_i": 20139.0,
+    "CREATE TEMP TABLE _staged ON COMMIT DROP AS SELECT n.seq, n.event_id, ": 4548.3,
+    "INSERT INTO analytics.user_daily SELECT e.user_id, e.event_date, count": 1359.0,
+    "INSERT INTO core.sessions (session_id, actor_id, user_id, started_at, ": 1101.8,
+    "UPDATE core.users u SET first_seen_at = LEAST(u.first_seen_at, a.min_t": 678.7,
+    "INSERT INTO core.users (user_id, signup_at, signup_date, signup_source": 612.0,
+    "CREATE TEMP TABLE _new ON COMMIT DROP AS SELECT * FROM raw.events WHER": 577.9,
+    "CREATE TEMP TABLE _aff_pairs ON COMMIT DROP AS SELECT DISTINCT user_id": 308.1,
+    "INSERT INTO exp.exposures AS x (experiment_id, unit_id, variant_key, f": 293.8,
+    "INSERT INTO core.identity_map (anonymous_id, user_id, linked_at) SELEC": 259.6,
+    "INSERT INTO core.orders (order_id, event_id, user_id, ordered_at, orde": 255.7,
+    "CREATE TEMP TABLE _aff_sessions ON COMMIT DROP AS SELECT DISTINCT sess": 238.3
+   }
+  },
+  "transform_incremental_small_batch": {
+   "ms": 960.3256999980658,
+   "raw_events": 1868,
+   "late_events": 1868,
+   "affected_users": 60,
+   "affected_dates": 93,
+   "steps_ms": {
+    "INSERT INTO analytics.user_daily SELECT e.user_id, e.event_date, count": 501.1,
+    "INSERT INTO core.sessions (session_id, actor_id, user_id, started_at, ": 217.7,
+    "WITH ins AS ( INSERT INTO core.events (event_id, seq, actor_id, user_i": 104.8,
+    "CREATE TEMP TABLE _staged ON COMMIT DROP AS SELECT n.seq, n.event_id, ": 26.1,
+    "INSERT INTO analytics.daily_metrics (metric_date, active_users, new_us": 20.0,
+    "WITH up AS ( UPDATE core.events e SET user_id = m.user_id, actor_id = ": 12.3,
+    "CREATE TEMP TABLE _aff_pairs ON COMMIT DROP AS SELECT DISTINCT user_id": 9.4,
+    "CREATE TEMP TABLE _new ON COMMIT DROP AS SELECT * FROM raw.events WHER": 8.6,
+    "CREATE TEMP TABLE _aff_sessions ON COMMIT DROP AS SELECT DISTINCT sess": 7.5,
+    "CREATE TEMP TABLE _stitched (user_id TEXT, event_date DATE, session_id": 6.2,
+    "CREATE TEMP TABLE _ins ON COMMIT DROP AS SELECT event_id, actor_id, us": 6.0,
+    "UPDATE core.users u SET first_seen_at = LEAST(u.first_seen_at, a.min_t": 5.3
+   }
+  },
+  "transform_noop_ms": 7.225200009997934,
+  "replay_indexes_kept": {
+   "ms": 29720.45540000545,
+   "raw_events": 337344
+  },
+  "replay_indexes_deferred": {
+   "ms": 27234.073700004956,
+   "raw_events": 337344,
+   "steps_ms": {
+    "WITH ins AS ( INSERT INTO core.events (event_id, seq, actor_id, user_i": 11122.4,
+    "CREATE TEMP TABLE _staged ON COMMIT DROP AS SELECT n.seq, n.event_id, ": 5081.3,
+    "CREATE INDEX ix_core_events_name_time ON core.events (event_name, even": 1319.3,
+    "INSERT INTO core.sessions (session_id, actor_id, user_id, started_at, ": 1088.7,
+    "CREATE INDEX ix_core_events_session ON core.events (session_id)": 1071.4,
+    "INSERT INTO analytics.user_daily SELECT e.user_id, e.event_date, count": 845.8,
+    "CREATE TEMP TABLE _new ON COMMIT DROP AS SELECT * FROM raw.events WHER": 728.2,
+    "UPDATE core.users u SET first_seen_at = LEAST(u.first_seen_at, a.min_t": 714.0,
+    "INSERT INTO core.users (user_id, signup_at, signup_date, signup_source": 700.7,
+    "CREATE INDEX ix_core_events_actor_time ON core.events (actor_id, event": 562.4,
+    "CREATE TEMP TABLE _aff_pairs ON COMMIT DROP AS SELECT DISTINCT user_id": 405.9,
+    "CREATE INDEX ix_core_events_date ON core.events (event_date)": 397.6
+   }
+  }
+ },
+ "api": {
+  "single_event_sequential": {
+   "n": 1000,
+   "p50_ms": 7.738499989500269,
+   "p95_ms": 9.368344990070907,
+   "p99_ms": 10.94026299426332,
+   "mean_ms": 8.084196399868233,
+   "max_ms": 64.03549999231473,
+   "events_per_s": 123.69813281828473
+  },
+  "batch_100_sequential": {
+   "n": 40,
+   "p50_ms": 26.800449995789677,
+   "p95_ms": 31.058555004710797,
+   "p99_ms": 33.470950987539254,
+   "mean_ms": 27.028852499643108,
+   "max_ms": 34.88629998173565,
+   "events_per_s": 3699.1359558759636
+  },
+  "batch_500_sequential": {
+   "n": 40,
+   "p50_ms": 88.62895000493154,
+   "p95_ms": 105.20897499955026,
+   "p99_ms": 149.6460339921759,
+   "mean_ms": 92.07557500049006,
+   "max_ms": 176.7546999908518,
+   "events_per_s": 5430.037523183311
+  },
+  "batch_1000_sequential": {
+   "n": 40,
+   "p50_ms": 167.85994998645037,
+   "p95_ms": 232.6859249966219,
+   "p99_ms": 239.16895499482052,
+   "mean_ms": 174.2344049969688,
+   "max_ms": 242.8409999993164,
+   "events_per_s": 5739.22881266238
+  },
+  "batch_500_concurrent_8_clients": {
+   "n": 80,
+   "p50_ms": 489.2169999948237,
+   "p95_ms": 726.7612049996387,
+   "p99_ms": 779.2359050115919,
+   "mean_ms": 489.20421000038914,
+   "max_ms": 786.6781000047922,
+   "events_per_s": 7637.809716727612,
+   "non_202": 0
+  },
+  "duplicate_batch_resend": {
+   "ms": 97.29330000118352,
+   "result": {
+    "received": 500,
+    "accepted": 0,
+    "duplicates": 499,
+    "invalid": 1
+   }
+  },
+  "api_process_rss_mb": 176.9921875
+ },
+ "queries": {
+  "dataset": {
+   "core_events": 1302309,
+   "users": 20000
+  },
+  "reps": 5,
+  "queries": {
+   "overview (90d, vs previous period)": {
+    "first_ms": 414.2465000040829,
+    "p50_ms": 341.88710001762956,
+    "max_ms": 388.83239999995567
+   },
+   "activity: DAU/WAU/MAU + growth accounting (90d)": {
+    "first_ms": 2299.2139999987558,
+    "p50_ms": 1968.5281999991275,
+    "max_ms": 2987.978200020734
+   },
+   "activity with channel + device filter": {
+    "first_ms": 243.10110000078566,
+    "p50_ms": 271.90319998771884,
+    "max_ms": 304.26710000028834
+   },
+   "funnel 5 steps, breakdown + comparison": {
+    "first_ms": 3125.629799993476,
+    "p50_ms": 2876.212700008182,
+    "max_ms": 2956.5826000180095
+   },
+   "weekly acquisition cohorts, 12 periods": {
+    "first_ms": 427.23950001527555,
+    "p50_ms": 354.25029997713864,
+    "max_ms": 415.1770000171382
+   },
+   "revenue + LTV + MRR": {
+    "first_ms": 464.0707999933511,
+    "p50_ms": 441.9165000144858,
+    "max_ms": 476.39160000835545
+   },
+   "RFM segmentation": {
+    "first_ms": 127.13849998544902,
+    "p50_ms": 90.2755000279285,
+    "max_ms": 143.9787000126671
+   },
+   "engagement + lifecycle + behavioural": {
+    "first_ms": 1101.1129000107758,
+    "p50_ms": 1035.8073999814223,
+    "max_ms": 1060.0171999831218
+   },
+   "feature adoption": {
+    "first_ms": 1071.9842999824323,
+    "p50_ms": 1124.5759000012185,
+    "max_ms": 1188.4136000007857
+   },
+   "k-means (selection on sample + full fit)": {
+    "first_ms": 6222.143400023924,
+    "p50_ms": 5268.202900013421,
+    "max_ms": 5335.696800000733
+   },
+   "experiment analysis: checkout_redesign_v2": {
+    "first_ms": 1983.874300000025,
+    "p50_ms": 2032.201800000621,
+    "max_ms": 2170.572800008813
+   },
+   "experiment analysis: onboarding_tour": {
+    "first_ms": 1745.8017999888398,
+    "p50_ms": 1728.9867000072263,
+    "max_ms": 1865.2551000122912
+   },
+   "experiment analysis: pricing_page_aa": {
+    "first_ms": 2253.029100014828,
+    "p50_ms": 2198.8675000029616,
+    "max_ms": 2268.6264000076335
+   },
+   "experiment analysis: recs_carousel": {
+    "first_ms": 2327.343300014036,
+    "p50_ms": 2427.794899995206,
+    "max_ms": 2518.696799990721
+   }
+  }
+ },
+ "storage": {
+  "database_bytes": 1341832215,
+  "tables": [
+   {
+    "rel": "core.events",
+    "approx_rows": 1302018,
+    "total_bytes": 669335552,
+    "index_bytes": 283910144
+   },
+   {
+    "rel": "raw.events",
+    "approx_rows": 1307812,
+    "total_bytes": 596623360,
+    "index_bytes": 134012928
+   },
+   {
+    "rel": "core.sessions",
+    "approx_rows": 164889,
+    "total_bytes": 30294016,
+    "index_bytes": 11993088
+   },
+   {
+    "rel": "analytics.user_daily",
+    "approx_rows": 136536,
+    "total_bytes": 17309696,
+    "index_bytes": 5603328
+   },
+   {
+    "rel": "core.users",
+    "approx_rows": 20000,
+    "total_bytes": 6905856,
+    "index_bytes": 1589248
+   },
+   {
+    "rel": "core.identity_map",
+    "approx_rows": 19859,
+    "total_bytes": 3014656,
+    "index_bytes": 1613824
+   },
+   {
+    "rel": "raw.invalid_events",
+    "approx_rows": 3869,
+    "total_bytes": 2924544,
+    "index_bytes": 237568
+   },
+   {
+    "rel": "exp.exposures",
+    "approx_rows": 18856,
+    "total_bytes": 2514944,
+    "index_bytes": 884736
+   },
+   {
+    "rel": "core.orders",
+    "approx_rows": 12046,
+    "total_bytes": 2490368,
+    "index_bytes": 1327104
+   },
+   {
+    "rel": "core.subscriptions",
+    "approx_rows": 1060,
+    "total_bytes": 368640,
+    "index_bytes": 180224
+   },
+   {
+    "rel": "exp.analysis_runs",
+    "approx_rows": -1,
+    "total_bytes": 106496,
+    "index_bytes": 16384
+   },
+   {
+    "rel": "analytics.daily_metrics",
+    "approx_rows": 246,
+    "total_bytes": 65536,
+    "index_bytes": 16384
+   }
+  ]
+ },
+ "benchmark_process_peak_rss_mb": 198.42578125
+}

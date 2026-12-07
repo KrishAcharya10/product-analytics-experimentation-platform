@@ -1,0 +1,159 @@
+{
+  "registry_version": "2026-11-01",
+  "unknown_properties": "strip",
+  "pii_denylist": ["email", "e_mail", "phone", "phone_number", "ip", "ip_address", "name", "first_name", "last_name", "full_name", "address", "street", "password", "credit_card", "card_number", "ssn", "dob", "date_of_birth"],
+  "context": {
+    "device_type": {"type": "string", "max_len": 32},
+    "os": {"type": "string", "max_len": 32},
+    "app_version": {"type": "string", "max_len": 32},
+    "region": {"type": "string", "max_len": 32},
+    "locale": {"type": "string", "max_len": 16},
+    "library": {"type": "string", "max_len": 64}
+  },
+  "events": {
+    "user_signed_up": {
+      "description": "A visitor created an account. Links anonymous_id to user_id.",
+      "identity": "user_required",
+      "versions": {
+        "1": {
+          "required": {
+            "signup_method": {"type": "enum", "values": ["email", "google", "apple"]},
+            "acquisition_channel": {"type": "string", "max_len": 64}
+          },
+          "optional": {
+            "campaign": {"type": "string", "max_len": 64},
+            "customer_segment": {"type": "enum", "values": ["consumer", "small_business", "enterprise"]},
+            "referrer_domain": {"type": "string", "max_len": 128}
+          }
+        }
+      }
+    },
+    "login": {
+      "description": "An identified user authenticated.",
+      "identity": "user_required",
+      "versions": {"1": {"required": {}, "optional": {"method": {"type": "enum", "values": ["password", "google", "apple", "magic_link"]}}}}
+    },
+    "session_started": {
+      "description": "A new session began (client-side 30 minute inactivity rule).",
+      "identity": "any",
+      "versions": {"1": {"required": {}, "optional": {"entry_page": {"type": "string", "max_len": 200}, "is_first_session": {"type": "boolean"}}}}
+    },
+    "page_viewed": {
+      "description": "A page or screen was rendered.",
+      "identity": "any",
+      "versions": {
+        "1": {
+          "required": {"page": {"type": "string", "max_len": 200}},
+          "optional": {
+            "page_type": {"type": "enum", "values": ["home", "landing", "category", "product", "cart", "account", "help", "pricing", "search"]},
+            "referrer_domain": {"type": "string", "max_len": 128}
+          }
+        }
+      }
+    },
+    "product_viewed": {
+      "description": "A product detail page was viewed.",
+      "identity": "any",
+      "versions": {
+        "1": {
+          "required": {"product_id": {"type": "string", "max_len": 64}, "category": {"type": "string", "max_len": 64}},
+          "optional": {"price": {"type": "number", "min": 0}, "list_position": {"type": "integer", "min": 0}}
+        }
+      }
+    },
+    "search_performed": {
+      "description": "A catalogue search was executed. The query text is scrubbed of e-mail addresses and long digit runs.",
+      "identity": "any",
+      "versions": {
+        "1": {
+          "required": {"query": {"type": "string", "max_len": 100, "scrub": true}},
+          "optional": {"results_count": {"type": "integer", "min": 0}}
+        }
+      }
+    },
+    "add_to_cart": {
+      "description": "A product was added to the cart.",
+      "identity": "any",
+      "versions": {
+        "1": {
+          "required": {"product_id": {"type": "string", "max_len": 64}, "quantity": {"type": "integer", "min": 1, "max": 100}, "price": {"type": "number", "min": 0}},
+          "optional": {"category": {"type": "string", "max_len": 64}}
+        }
+      }
+    },
+    "checkout_started": {
+      "description": "The user opened the checkout flow.",
+      "identity": "user_required",
+      "versions": {
+        "1": {
+          "required": {"cart_value": {"type": "number", "min": 0}, "n_items": {"type": "integer", "min": 1}},
+          "optional": {"checkout_version": {"type": "string", "max_len": 32}}
+        }
+      }
+    },
+    "purchase_completed": {
+      "description": "An order was paid. v1 clients send 'amount' in USD; v2 adds currency and item count. The transformation layer upcasts v1 to v2.",
+      "identity": "user_required",
+      "versions": {
+        "1": {
+          "required": {"order_id": {"type": "string", "max_len": 64}, "amount": {"type": "number", "min": 0}},
+          "optional": {}
+        },
+        "2": {
+          "required": {
+            "order_id": {"type": "string", "max_len": 64},
+            "revenue": {"type": "number", "min": 0},
+            "currency": {"type": "enum", "values": ["USD", "EUR", "GBP", "INR"]},
+            "n_items": {"type": "integer", "min": 1}
+          },
+          "optional": {"payment_method": {"type": "enum", "values": ["card", "paypal", "wallet", "bank_transfer"]}, "coupon_applied": {"type": "boolean"}}
+        }
+      }
+    },
+    "subscription_started": {
+      "description": "A paid membership began.",
+      "identity": "user_required",
+      "versions": {
+        "1": {
+          "required": {
+            "subscription_id": {"type": "string", "max_len": 64},
+            "plan": {"type": "enum", "values": ["plus", "premium"]},
+            "price": {"type": "number", "min": 0},
+            "billing_period": {"type": "enum", "values": ["monthly", "annual"]}
+          },
+          "optional": {}
+        }
+      }
+    },
+    "subscription_cancelled": {
+      "description": "A paid membership was cancelled (effective immediately in this simulation).",
+      "identity": "user_required",
+      "versions": {
+        "1": {
+          "required": {"subscription_id": {"type": "string", "max_len": 64}, "plan": {"type": "enum", "values": ["plus", "premium"]}},
+          "optional": {"reason": {"type": "enum", "values": ["price", "not_using", "switched", "other"]}}
+        }
+      }
+    },
+    "feature_used": {
+      "description": "A named product feature was used.",
+      "identity": "user_required",
+      "versions": {
+        "1": {
+          "required": {"feature_name": {"type": "string", "max_len": 64}},
+          "optional": {"action": {"type": "string", "max_len": 64}}
+        }
+      }
+    },
+    "experiment_exposure": {
+      "description": "The user was shown the variant of an experiment. Exactly one is expected per unit per experiment; repeats are counted.",
+      "identity": "user_required",
+      "versions": {
+        "1": {
+          "required": {"experiment_id": {"type": "string", "max_len": 64}, "variant": {"type": "string", "max_len": 64}},
+          "optional": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+.local/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+.pytest_cache/
+backend/data/*.ndjson
+backend/reports/*.tmp
+.env
+demo-output/
+backend/reports/*.log
+frontend/*.log
+*.log
+sdk/dist/
+frontend/dist/
+.claude/
